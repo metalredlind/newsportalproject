@@ -1,3 +1,5 @@
+require("node:dns").setServers(["1.1.1.1", "8.8.8.8"]); // Fix for Node 22+ SRV DNS issue on Windows causing MongoDB Atlas ECONNREFUSED
+
 const express = require('express');
 const app = express();
 const dotenv = require('dotenv');
