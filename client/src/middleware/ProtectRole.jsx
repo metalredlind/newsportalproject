@@ -6,7 +6,7 @@ const ProtectRole = ({role}) => {
     
     const { store } = useContext(storeContext);
 
-    if (store.userInfo.role === role) {
+    if (store.userInfo && store.userInfo.role === role) {
         return <Outlet />
     } else {
         return <Navigate to='/dashboard/unable-access' />

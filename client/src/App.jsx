@@ -1,4 +1,3 @@
-import { useContext } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './dashboard/pages/Login';
 import MainLayout from './dashboard/layouts/MainLayout';
@@ -12,25 +11,24 @@ import AddWriter from './dashboard/pages/AddWriter';
 import Writers from './dashboard/pages/Writers';
 import Writerindex from './dashboard/pages/Writerindex';
 import CreateNews from './dashboard/pages/CreateNews';
-import storeContext from './context/storeContext';
+import RoleRedirect from './middleware/RoleRedirect';
 import EditWriter from './dashboard/pages/EditWriter';
 import EditNews from './dashboard/pages/EditNews';
 
 
 function App() {
-  
-  const { store } = useContext(storeContext)
-    
+
   return (
     <BrowserRouter>
       <Routes>
 
-        <Route path='/login' element={<Login />} />
+        <Route path='/' element={<Login />} />
+        <Route path='/login' element={<Navigate to='/' replace />} />
 
         <Route path='/dashboard' element={<ProtectDashboard />}>
           <Route path='' element={<MainLayout />}>
 
-            <Route path='' element={store.userInfo.role === "admin" ? <Navigate to='/dashboard/admin' /> : <Navigate to='/dashboard/writer' />} />
+            <Route path='' element={<RoleRedirect />} />
             <Route path='unable-access' element={<Unable />} />
 
             <Route path='profile' element={<Profile />} />

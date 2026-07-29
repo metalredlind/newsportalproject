@@ -18,7 +18,7 @@ const Sidebar = () => {
             type: 'logout',
             payload: ''
         });
-        navigate('/login');
+        navigate('/');
     };
 
 
