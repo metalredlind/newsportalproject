@@ -1,4 +1,5 @@
 import React, { useContext, useState } from 'react';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import { base_url } from '../../config/config';
 import axios from 'axios';
@@ -9,6 +10,7 @@ const Login = () => {
 
     const navigate = useNavigate();
     const [loader, setLoader] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
     const { dispatch } = useContext(storeContext);
     
     const [state, setState] = useState({
@@ -61,7 +63,12 @@ const Login = () => {
                         </div>
                         <div>
                             <label htmlFor="password" className='block text-md font-medium text-gray-700 mb-2'>Password</label>
-                            <input value={state.password} onChange={inputHandle} type="password" name='password' id='password' placeholder='Enter your password' className='w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500 transition' />
+                            <div className='relative'>
+                                <input value={state.password} onChange={inputHandle} type={showPassword ? "text" : "password"} name='password' id='password' placeholder='Enter your password' className='w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500 transition pr-10' />
+                                <button type='button' onClick={() => setShowPassword(!showPassword)} className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700'>
+                                    {showPassword ? <FaEyeSlash /> : <FaEye />}
+                                </button>
+                            </div>
                         </div>
                         
                         <div>

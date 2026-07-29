@@ -1,4 +1,5 @@
 import { useContext, useState } from 'react';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { base_url } from '../../config/config';
@@ -9,6 +10,7 @@ import storeContext from '../../context/storeContext';
 const AddWriter = () => {
 
     const [loader, setLoader] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
 
     const navigate = useNavigate();
     const { store } = useContext(storeContext);
@@ -89,7 +91,12 @@ const AddWriter = () => {
                         </div>
                         <div className='flex flex-col gap-y-2'>
                             <label htmlFor="password" className='text-md font-semibold text-gray-600'>Password</label>
-                            <input required onChange={inputHandle} value={state.password} type="password" placeholder='Password' name='password' className='px-3 py-2 rounded-md outline-0 border border-gray-300 focus:border-blue-500 h-10' id='password' />
+                            <div className='relative'>
+                                <input required onChange={inputHandle} value={state.password} type={showPassword ? "text" : "password"} placeholder='Password' name='password' className='px-3 py-2 rounded-md outline-0 border border-gray-300 focus:border-blue-500 h-10 w-full pr-10' id='password' />
+                                <button type='button' onClick={() => setShowPassword(!showPassword)} className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700'>
+                                    {showPassword ? <FaEyeSlash /> : <FaEye />}
+                                </button>
+                            </div>
                         </div>
                     </div>
 
