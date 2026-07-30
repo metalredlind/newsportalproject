@@ -1,5 +1,5 @@
-import React, { useContext, useState } from 'react';
-import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { useContext, useState } from 'react';
+import { FaEye, FaEyeSlash, FaEnvelope, FaLock } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import { base_url } from '../../config/config';
 import axios from 'axios';
@@ -12,7 +12,7 @@ const Login = () => {
     const [loader, setLoader] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const { dispatch } = useContext(storeContext);
-    
+
     const [state, setState] = useState({
         email: "",
         password: ""
@@ -29,9 +29,9 @@ const Login = () => {
     const submit = async (e) => {
         e.preventDefault();
         try {
+            setLoader(true);
             const {data} = await axios.post(`${base_url}/api/login`, state);
             setLoader(false);
-            //console.log(data);
             localStorage.setItem('newsToken', data.token);
             toast.success(data.message);
             dispatch({
@@ -43,42 +43,58 @@ const Login = () => {
             navigate('/dashboard');
         } catch (error) {
             setLoader(false);
-            toast.error(error.response.data.message);
+            toast.error(error.response?.data?.message || 'Login failed, please try again');
         }
     }
 
+    const inputClass = 'w-full h-12 pl-11 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10';
+
     return (
-        <div className='min-h-screen bg-slate-100 flex items-center justify-center'>
-            <div className='bg-white shadow-lg rounded-lg w-[400px]'>
-                <div className='p-8'>
-                    <div className='flex justify-center mb-8'>
-                        <img className='w-[150px]' src="https://res.cloudinary.com/dklvaehhq/image/upload/v1757697284/mainlogo_efaxox.png" alt="logo" />
+        <div className='min-h-screen bg-white flex items-center justify-center px-4 py-10'>
+            <div className='w-full max-w-[430px]'>
 
+                <div className='flex justify-center mb-8'>
+                    <img className='w-[170px]' src="https://res.cloudinary.com/dklvaehhq/image/upload/v1757697284/mainlogo_efaxox.png" alt="EasyNews24" />
+                </div>
+
+                <div className='bg-white border border-slate-200/80 rounded-2xl shadow-xl shadow-slate-200/60 p-8'>
+
+                    <div className='mb-8 text-center'>
+                        <h1 className='text-2xl font-bold tracking-tight text-slate-900'>Welcome back</h1>
+                        <p className='mt-2 text-sm text-slate-500'>Sign in to manage your newsroom.</p>
                     </div>
-                    <form onSubmit={submit} className='space-y-6'>
+
+                    <form onSubmit={submit} className='space-y-5'>
 
                         <div>
-                            <label htmlFor="email" className='block text-md font-medium text-gray-700 mb-2'>E-mail</label>
-                            <input value={state.email} onChange={inputHandle} type="email" name='email' id='email' placeholder='Enter your email' className='w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500 transition' />
-                        </div>
-                        <div>
-                            <label htmlFor="password" className='block text-md font-medium text-gray-700 mb-2'>Password</label>
+                            <label htmlFor="email" className='block text-sm font-semibold text-slate-700 mb-2'>E-mail</label>
                             <div className='relative'>
-                                <input value={state.password} onChange={inputHandle} type={showPassword ? "text" : "password"} name='password' id='password' placeholder='Enter your password' className='w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500 transition pr-10' />
-                                <button type='button' onClick={() => setShowPassword(!showPassword)} className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700'>
+                                <FaEnvelope className='pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400' />
+                                <input value={state.email} onChange={inputHandle} required type="email" name='email' id='email' autoComplete='email' placeholder='you@example.com' className={inputClass} />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label htmlFor="password" className='block text-sm font-semibold text-slate-700 mb-2'>Password</label>
+                            <div className='relative'>
+                                <FaLock className='pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400' />
+                                <input value={state.password} onChange={inputHandle} required type={showPassword ? "text" : "password"} name='password' id='password' autoComplete='current-password' placeholder='Enter your password' className={`${inputClass} pr-11`} />
+                                <button type='button' onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'} className='absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-slate-600'>
                                     {showPassword ? <FaEyeSlash /> : <FaEye />}
                                 </button>
                             </div>
                         </div>
-                        
-                        <div>
-                            <button type='submit' disabled={loader} className={`w-full py-3 text-white rounded-md transition font-semibold ${loader ? 'bg-blue-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-400'}`}>
-                                {loader ? 'Loading...' : 'Login'}
-                            </button>
-                        </div>
+
+                        <button type='submit' disabled={loader} className='w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/25 disabled:cursor-not-allowed disabled:bg-blue-400'>
+                            {loader && <span className='h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white' />}
+                            {loader ? 'Signing in...' : 'Sign in'}
+                        </button>
 
                     </form>
                 </div>
+
+                <p className='mt-6 text-center text-xs text-slate-400'>Admin and writer access only.</p>
+
             </div>
         </div>
     );
